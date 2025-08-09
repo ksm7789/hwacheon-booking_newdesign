@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>화천초등학교 특별실 예약</title>
+  <meta name="theme-color" content="#5CABFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no, address=no, email=no" />
+  <style>
+    :root {
+      --brand: #5CABFF;
+      --accent: #FFCDE1;
+      --bg: #ffffff;
+      --text-main: #334155;
+      --radius: 16px;
+    }
+    body {
+      margin: 0;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100dvh; /* 모바일 주소창 높이 변화 대응 */
+      background: linear-gradient(180deg, #FFF7FB 0%, #F6FBFF 55%, #FFFFFF 100%);
+      background-attachment: fixed;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none; user-select: none;
+      overscroll-behavior: contain; /* 과도한 스크롤 방지 */
+    }
+    .app {
+      max-width: min(420px, 100vw);
+      width: 100%;
+      padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));
+      background: #ffffffcc; /* 약간의 투명감으로 가벼움 */
+      border: 1px solid #eef2ff;
+      border-radius: var(--radius);
+      box-shadow: 0 12px 30px rgba(17, 24, 39, .08);
+      backdrop-filter: saturate(120%) blur(6px);
+    }
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    header h1 {
+      font-size: clamp(20px, 3.8vw, 24px);
+      margin: 0;
+      color: var(--text-main);
+      letter-spacing: .2px;
+      font-weight: 700;
+    }
+    header p {
+      font-size: 13px;
+      margin-top: 4px;
+      color: #6b7280;
+    }
+    .menu {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    button {
+      padding: 16px 16px;
+      min-height: 56px; /* 터치 타깃 48px+ 권장 */
+      border: none;
+      border-radius: var(--radius);
+      font-size: clamp(16px, 2.8vw, 18px);
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--brand) 0%, #BFE0FF 100%);
+      color: #0b1220;
+      box-shadow: 0 8px 18px rgba(92,171,255,.25);
+      transition: transform .08s ease, box-shadow .18s ease, filter .18s ease;
+      touch-action: manipulation; /* 더 빠른 탭 반응 */
+    }
+    button:hover { filter: brightness(1.04); box-shadow: 0 10px 22px rgba(92,171,255,.28); }
+    button:active { transform: translateY(1px) scale(.996); } 
+    button:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(92,171,255,.35); }
+    button:active {
+      transform: scale(0.98);
+    }
+    button.secondary {
+      background: linear-gradient(135deg, var(--accent) 0%, #FFE6F0 100%);
+      color: #374151;
+      box-shadow: 0 8px 18px rgba(255, 205, 225, .25);
+    }
+    button.secondary:hover {
+      box-shadow: 0 6px 14px rgba(255,205,225,.25);
+    }
+    footer {
+      margin-top: 28px;
+      padding-bottom: env(safe-area-inset-bottom);
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+    }
+  @media (max-width: 380px){
+      .app{ border-radius: 12px; }
+      button{ min-height: 52px; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      *{ animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>화천초등학교</h1>
+      <p>특별실 예약 시스템</p>
+    </header>
+    <div class="menu">
+      <button onclick="openSaengGakNaNoomTeo()">✨ 생각나눔터 예약하기</button>
+      <button class="secondary" onclick="openComputerRoom()">💻 컴퓨터실 예약하기</button>
+    </div>
+    <footer>
+      HWACHEON ELEMENTARY SCHOOL
+    </footer>
+  </div>
+  <script>
+    function openSaengGakNaNoomTeo(){
+      window.open('https://outlook.office.com/book/Bookings@gwhw.gwe.es.kr/s/55aQYJW11kCSzNWPrsreBA2?ismsaljsauthenabled', '_blank');
+    }
+    function openComputerRoom(){
+      window.open('https://outlook.office.com/book/Bookings@gwhw.gwe.es.kr/s/awgJB-JR_0SYDJIX3kr6sw2?ismsaljsauthenabled', '_blank');
+    }
+  </script>
+</body>
+</html>
